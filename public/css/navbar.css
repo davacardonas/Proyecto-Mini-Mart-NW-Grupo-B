@@ -1,0 +1,243 @@
+:root {
+  --mm-primary: #ff0000;        
+  --mm-primary-dark: #b30707;   
+  --mm-accent: #1a2690;         
+  --mm-text-dark: #1f2937;
+  --mm-white: #ffffff;
+  --mm-border: #e5e7eb;
+}
+
+/* ---------- Contenedor del header ---------- */
+header.site-header {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background-color: var(--mm-white);
+  color: var(--mm-text-dark);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  z-index: 1001;
+}
+
+main {
+  margin-top: 0;
+}
+
+/* ---------- Fila superior: logo + íconos ---------- */
+.site-header .top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+}
+
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mm-text-dark);
+  text-decoration: none;
+}
+
+.site-header .brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--mm-primary);
+  color: var(--mm-white);
+  font-size: 1.3rem;
+}
+
+.site-header .brand-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--mm-accent);
+}
+
+.site-header .brand-text small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mm-text-dark);
+}
+
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header .action-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mm-text-dark);
+  font-size: 1.2rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.site-header .action-icon:hover {
+  background-color: #f3f4f6;
+  box-shadow: none;
+}
+
+.site-header .action-icon .small {
+  font-size: 0.7rem;
+}
+
+.site-header .username-text {
+  font-size: 0.9rem;
+}
+
+/* ---------- Barra de navegación (fila roja) ---------- */
+header.site-header nav.main-nav {
+  position: static;
+  transform: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  background-color: var(--mm-primary);
+  color: var(--mm-white);
+}
+
+header.site-header .main-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  border-top: none;
+  list-style: none;
+}
+
+header.site-header .main-nav-list > li {
+  position: relative;
+  border-bottom: none;
+}
+
+header.site-header .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.1rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mm-white) !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+header.site-header .nav-link:hover,
+header.site-header .dropdown:focus-within > .nav-link {
+  background-color: var(--mm-primary-dark);
+  box-shadow: none;
+}
+
+header.site-header .nav-link .fa-chevron-down {
+  font-size: 0.7rem;
+}
+
+/* ---------- Menús desplegables (Categorías y usuario) ---------- */
+.site-header .dropdown {
+  position: relative;
+}
+
+header.site-header .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  margin: 0;
+  padding: 0.35rem 0;
+  border: 1px solid var(--mm-border);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  background-color: var(--mm-white);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  z-index: 1100;
+}
+
+header.site-header .dropdown-menu.dropdown-right {
+  left: auto;
+  right: 0;
+}
+
+/* Se abre con el mouse (hover) o al tocar en celular (focus-within) */
+header.site-header .dropdown:hover > .dropdown-menu,
+header.site-header .dropdown:focus-within > .dropdown-menu {
+  display: block;
+}
+
+header.site-header .dropdown-menu li {
+  border-bottom: none;
+}
+
+header.site-header .dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  color: var(--mm-text-dark) !important;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+header.site-header .dropdown-menu li a:hover {
+  background-color: #fdece7;
+  color: var(--mm-primary) !important;
+}
+
+/* ---------- Contenido temporal de las páginas ---------- */
+.page-placeholder {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  background-color: #fafafa;
+  text-align: center;
+}
+
+.page-placeholder h2 {
+  margin-top: 0;
+  color: var(--mm-primary);
+}
+
+/* ---------- Responsivo (celular) ---------- */
+@media (max-width: 600px) {
+  .site-header .brand-text {
+    font-size: 1.05rem;
+  }
+
+  header.site-header .main-nav-list {
+    justify-content: center;
+    padding: 0;
+  }
+
+  header.site-header .nav-link {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.88rem;
+  }
+}

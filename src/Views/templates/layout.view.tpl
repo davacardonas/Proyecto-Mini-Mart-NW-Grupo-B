@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{SITE_TITLE}}</title>
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="{{BASE_DIR}}/public/css/appstyle.css" />
-  <script src="https://kit.fontawesome.com/{{FONT_AWESOME_KIT}}.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{{BASE_DIR}}/public/css/navbar.css" />
   {{foreach SiteLinks}}
     <link rel="stylesheet" href="{{~BASE_DIR}}/{{this}}" />
   {{endfor SiteLinks}}
@@ -16,22 +17,25 @@
   {{endfor BeginScripts}}
 </head>
 <body>
-  <header>
-    <input type="checkbox" class="menu_toggle" id="menu_toggle" />
-    <label for="menu_toggle" class="menu_toggle_icon" >
-      <div class="hmb dgn pt-1"></div>
-      <div class="hmb hrz"></div>
-      <div class="hmb dgn pt-2"></div>
-    </label>
-    <h1>{{SITE_TITLE}}</h1>
-    <nav id="menu">
-      <ul>
-        <li><a href="index.php?page={{PUBLIC_DEFAULT_CONTROLLER}}"><i class="fas fa-home"></i>&nbsp;Inicio</a></li>
-        {{foreach PUBLIC_NAVIGATION}}
-            <li><a href="{{nav_url}}">{{nav_label}}</a></li>
-        {{endfor PUBLIC_NAVIGATION}}
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="top-bar">
+      <a class="brand" href="index.php?page=Index">
+        <span class="brand-icon"><i class="fas fa-store"></i></span>
+        <span class="brand-text"><small>Mini Mart</small>D' La Finca San José</span>
+      </a>
+      <div class="header-actions">
+        <a class="action-icon" href="index.php?page=Carrito" title="Carrito de compras"><i class="fas fa-shopping-cart"></i></a>
+        <div class="dropdown user-menu">
+          <button type="button" class="action-icon dropdown-toggle" title="Mi cuenta"><i class="far fa-user"></i> <i class="fas fa-chevron-down small"></i></button>
+          <ul class="dropdown-menu dropdown-right">
+            {{foreach PUBLIC_NAVIGATION}}
+              <li><a href="{{nav_url}}">{{nav_label}}</a></li>
+            {{endfor PUBLIC_NAVIGATION}}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {{include partials/mainnav}}
   </header>
   <main>
   {{{page_content}}}
