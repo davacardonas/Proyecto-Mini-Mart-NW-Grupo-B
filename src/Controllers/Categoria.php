@@ -1,30 +1,41 @@
 <?php
 namespace Controllers;
 
+use Dao\Productos\Productos;
+
 /**
- * Categoria Controller
- * Muestra los productos de una categoría.
+ * Muestra los productos de una categoría en tarjetas.
  */
 class Categoria extends PublicController
 {
-    private $categorias = array(
-        "abarrotes" => "Abarrotes",
-        "licores"   => "Licores"
-    );
+
+    private $limite = 3;
 
     public function run() :void
     {
         $viewData = array(
-            "categoriaNombre" => "",
-            "categoriaValida" => false
+            "categoriaValida"  => false,
+            "categoriaNombre"  => "",
+            "productos"        => array(),
+            "hayProductos"     => false,
+            "cantidadMostrada" => 0,
+            "totalProductos"   => 0
         );
 
-        $cat = isset($_GET["cat"]) ? strtolower(trim($_GET["cat"])) : "";
+        $slug = isset($_GET["cat"]) ? strtolower(trim($_GET["cat"])) : "";
 
-        // Solo se aceptan categorías conocidas
-        if (isset($this->categorias[$cat])) {
-            $viewData["categoriaNombre"] = $this->categorias[$cat];
-            $viewData["categoriaValida"] = true;
+        // La categoría debe existir en la tabla categorias
+        $categoria = Productos::getCategoriaPorSlug($slug);
+
+        if ($categoria) {
+            $productos = Productos::getProductosPorCategoria($slug, $this->limite);
+
+            $viewData["categoriaValida"]  = true;
+            $viewData["categoriaNombre"]  = $categoria["categoriaNombre"];
+            $viewData["productos"]        = $productos;
+            $viewData["hayProductos"]     = count($productos) > 0;
+            $viewData["cantidadMostrada"] = count($productos);
+            $viewData["totalProductos"]   = Productos::getTotalProductos($slug);
         }
 
         \Views\Renderer::render("paginas/categoria", $viewData);

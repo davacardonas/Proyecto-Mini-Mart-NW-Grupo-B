@@ -1,4 +1,16 @@
-<section class="page-placeholder">
-  <h2><i class="fas fa-store"></i> Tienda</h2>
-  <p>Próximamente aquí se mostrarán todos los productos de la tienda en tarjetas.</p>
+<section class="catalogo">
+  <div class="catalogo-header">
+    <h2>Todos los productos</h2>
+    <span class="catalogo-count">Mostrando {{cantidadMostrada}} de {{totalProductos}} productos</span>
+  </div>
+  {{if hayProductos}}
+    <div class="product-grid">
+      {{foreach productos}}
+        {{include partials/productcard}}
+      {{endfor productos}}
+    </div>
+  {{endif hayProductos}}
+  {{ifnot hayProductos}}
+    <p class="catalogo-vacio">Todavía no hay productos disponibles.</p>
+  {{endifnot hayProductos}}
 </section>
