@@ -11,7 +11,7 @@ class Tienda extends PublicController
     /**
      * Cantidad de productos a mostrar. 0 = todos.
      */
-    private $limite = 3;
+    private $limite = 0;
 
     public function run() :void
     {

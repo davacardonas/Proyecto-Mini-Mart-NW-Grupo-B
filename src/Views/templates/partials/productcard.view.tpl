@@ -3,7 +3,7 @@
     <span class="product-badge">Oferta</span>
   {{endif enOferta}}
   <div class="product-card-img">
-    <img src="{{~BASE_DIR}}/{{productImgUrl}}" alt="{{productName}}" loading="lazy" />
+        <img src="{{~BASE_DIR}}/{{productImgUrl}}" alt="{{productName}}" loading="lazy" onerror="this.onerror=null;this.src='{{~BASE_DIR}}/public/imgs/productos/sin-imagen.svg';" />
   </div>
   <div class="product-card-body">
     <span class="product-card-cat">{{categoriaNombre}}</span>

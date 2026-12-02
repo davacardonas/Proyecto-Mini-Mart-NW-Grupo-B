@@ -9,7 +9,7 @@ use Dao\Productos\Productos;
 class Categoria extends PublicController
 {
 
-    private $limite = 3;
+    private $limite = 0;
 
     public function run() :void
     {
