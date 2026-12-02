@@ -55,6 +55,10 @@ class Login extends \Controllers\PublicController
                             $dbUser["username"],
                             $dbUser["useremail"]
                         );
+                        \Dao\Security\Bitacora::registrarInicioSesion(
+                            $dbUser["usercod"],
+                            $dbUser["useremail"]
+                        );
                         if (\Utilities\Context::getContextByKey("redirto") !== "") {
                             \Utilities\Site::redirectTo(
                                 \Utilities\Context::getContextByKey("redirto")
