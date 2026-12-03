@@ -25,7 +25,7 @@
         <span class="brand-text"><small>Mini Mart</small>D' La Finca San José</span>
       </a>
       <div class="header-actions">
-        <a class="action-icon" href="index.php?page=Carrito" title="Carrito de compras"><i class="fas fa-shopping-cart"></i></a>
+        <a class="action-icon cart-link" href="index.php?page=Carrito" title="Ver mi carrito"><i class="fas fa-shopping-cart"></i>{{if hayCartCount}}<span class="cart-badge">{{cartCount}}</span>{{endif hayCartCount}}</a>
         <div class="dropdown user-menu">
           <button type="button" class="action-icon dropdown-toggle" title="Mi cuenta"><i class="far fa-user"></i> <i class="fas fa-chevron-down small"></i></button>
           <ul class="dropdown-menu dropdown-right">
