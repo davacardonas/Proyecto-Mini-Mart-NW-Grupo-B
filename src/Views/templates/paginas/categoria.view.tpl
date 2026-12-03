@@ -4,6 +4,9 @@
       <h2>{{categoriaNombre}}</h2>
       <span class="catalogo-count">Mostrando {{cantidadMostrada}} de {{totalProductos}} productos</span>
     </div>
+    {{if hayFlash}}
+      <p class="flash-carrito">{{flash}} <a href="index.php?page=Carrito">Ver carrito</a></p>
+    {{endif hayFlash}}
     {{if hayProductos}}
       <div class="product-grid">
         {{foreach productos}}

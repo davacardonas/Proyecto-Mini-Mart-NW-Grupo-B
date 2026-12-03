@@ -13,13 +13,20 @@ class Categoria extends PublicController
 
     public function run() :void
     {
+        // Aviso que dejó el carrito al agregar un producto
+        $flash = isset($_SESSION["flashCarrito"]) ? $_SESSION["flashCarrito"] : "";
+        unset($_SESSION["flashCarrito"]);
+
         $viewData = array(
             "categoriaValida"  => false,
             "categoriaNombre"  => "",
             "productos"        => array(),
             "hayProductos"     => false,
             "cantidadMostrada" => 0,
-            "totalProductos"   => 0
+            "totalProductos"   => 0,
+            "volver"           => "index.php?page=Categoria",
+            "flash"            => $flash,
+            "hayFlash"         => $flash !== ""
         );
 
         $slug = isset($_GET["cat"]) ? strtolower(trim($_GET["cat"])) : "";
@@ -36,6 +43,7 @@ class Categoria extends PublicController
             $viewData["hayProductos"]     = count($productos) > 0;
             $viewData["cantidadMostrada"] = count($productos);
             $viewData["totalProductos"]   = Productos::getTotalProductos($slug);
+            $viewData["volver"]           = "index.php?page=Categoria&cat=" . rawurlencode($slug);
         }
 
         \Views\Renderer::render("paginas/categoria", $viewData);

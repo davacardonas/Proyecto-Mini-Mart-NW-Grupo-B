@@ -18,5 +18,13 @@
     {{ifnot hayStock}}
       <span class="product-out">Agotado</span>
     {{endifnot hayStock}}
+    {{if hayStock}}
+      <form action="index.php?page=Carrito" method="post" class="product-add">
+        <input type="hidden" name="accion" value="agregar" />
+        <input type="hidden" name="productId" value="{{productId}}" />
+        <input type="hidden" name="volver" value="{{~volver}}" />
+        <button type="submit"><i class="fas fa-cart-plus"></i> Agregar</button>
+      </form>
+    {{endif hayStock}}
   </div>
 </article>
