@@ -57,12 +57,13 @@ class PayPalRestApi
         $response = curl_exec($curl);
         curl_close($curl);
         $response = json_decode($response);
-        $this->_token = $response->access_token;
-        $this->_tokenExpiration = time() + $response->expires_in;
-        $this->_tokenType = $response->token_type;
-        $this->_tokenScope = $response->scope;
-        $this->_tokenAppId = $response->app_id;
-        $this->_tokenNonce = $response->nonce;
+        // Si las credenciales son incorrectas PayPal no devuelve token
+        $this->_token = $response->access_token ?? null;
+        $this->_tokenExpiration = time() + ($response->expires_in ?? 0);
+        $this->_tokenType = $response->token_type ?? null;
+        $this->_tokenScope = $response->scope ?? null;
+        $this->_tokenAppId = $response->app_id ?? null;
+        $this->_tokenNonce = $response->nonce ?? null;
     }
     public function createOrder(PayPalOrder $order)
     {

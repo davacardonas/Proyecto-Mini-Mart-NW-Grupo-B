@@ -51,6 +51,19 @@ class Renderer
         }
         //union de variables de sessión
         $datos = array_merge($_SESSION, $datos);
+        //contador del carrito para el encabezado
+        $datos["cartCount"] = 0;
+        $datos["hayCartCount"] = 0;
+        if (\Utilities\Security::isLogged()) {
+            try {
+                $datos["cartCount"] = \Dao\Cart\Cart::getTotalArticulos(
+                    \Utilities\Security::getUserId()
+                );
+                $datos["hayCartCount"] = $datos["cartCount"] > 0 ? 1 : 0;
+            } catch (\Throwable $ex) {
+                $datos["cartCount"] = 0;
+            }
+        }
         if (isset($datos["layoutFile"]) && $layoutFile === "layout.view.tpl") {
             $layoutFile = $datos["layoutFile"];
         }

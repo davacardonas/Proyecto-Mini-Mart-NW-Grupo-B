@@ -161,3 +161,73 @@
     font-size: 0.82rem;
   }
 }
+
+/* Botón "Agregar" de las tarjetas y aviso del carrito */
+.product-add {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.product-add button {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--mm-primary, #e8401c);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.product-add button:hover {
+  filter: brightness(0.92);
+}
+
+.flash-carrito {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #b7e1c1;
+  border-radius: 4px;
+  background-color: #eefaf1;
+  color: #1d5c2e;
+}
+
+.flash-carrito a {
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+/* Icono rápido de "agregar al carrito" sobre la imagen */
+.product-card-img {
+  position: relative;
+}
+
+.product-quick-add {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  margin: 0;
+}
+
+.product-quick-add button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--mm-primary, #e8401c);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.product-quick-add button:hover {
+  transform: scale(1.1);
+  filter: brightness(0.92);
+}

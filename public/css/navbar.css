@@ -241,3 +241,23 @@ header.site-header .dropdown-menu li a:hover {
     font-size: 0.88rem;
   }
 }
+/* Contador de artículos en el icono del carrito */
+.site-header .cart-link {
+  position: relative;
+}
+
+.site-header .cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background-color: #e8401c;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+}

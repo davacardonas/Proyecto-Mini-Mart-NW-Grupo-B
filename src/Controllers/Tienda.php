@@ -17,11 +17,18 @@ class Tienda extends PublicController
     {
         $productos = Productos::getProductos($this->limite);
 
+        // Aviso que dejó el carrito al agregar un producto
+        $flash = isset($_SESSION["flashCarrito"]) ? $_SESSION["flashCarrito"] : "";
+        unset($_SESSION["flashCarrito"]);
+
         $viewData = array(
             "productos"        => $productos,
             "hayProductos"     => count($productos) > 0,
             "cantidadMostrada" => count($productos),
-            "totalProductos"   => Productos::getTotalProductos()
+            "totalProductos"   => Productos::getTotalProductos(),
+            "volver"           => "index.php?page=Tienda",
+            "flash"            => $flash,
+            "hayFlash"         => $flash !== ""
         );
 
         \Views\Renderer::render("paginas/tienda", $viewData);
