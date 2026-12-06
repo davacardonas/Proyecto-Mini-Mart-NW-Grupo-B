@@ -357,8 +357,8 @@ FOR EACH ROW
 --  Para convertir a un usuario en ADMINISTRADOR (después de registrarlo
 --  desde la página Crear Cuenta), ejecutar cambiando el correo:
 --
---INSERT INTO roles_usuarios (usercod, rolescod, roleuserest, roleuserfch, roleuserexp)
---SELECT usercod, 'ADMIN', 'ACT', NOW(), DATE_ADD(NOW(), INTERVAL 10 YEAR)
---FROM usuario WHERE useremail = 'admin@gmail.com';
---UPDATE usuario SET usertipo = 'ADM' WHERE useremail = 'admin@gmail.com';
+-- INSERT INTO roles_usuarios (usercod, rolescod, roleuserest, roleuserfch, roleuserexp)
+-- SELECT usercod, 'ADMIN', 'ACT', NOW(), DATE_ADD(NOW(), INTERVAL 10 YEAR)
+-- FROM usuario WHERE useremail = 'admin@gmail.com';
+-- UPDATE usuario SET usertipo = 'ADM' WHERE useremail = 'admin@gmail.com';
 -- =====================================================================
