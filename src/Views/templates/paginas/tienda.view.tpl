@@ -1,4 +1,4 @@
-<section class="catalogo">
+<section class="catalogo" data-pagina-productos>
   <div class="catalogo-header">
     <h2>Todos los productos</h2>
     <span class="catalogo-count">Mostrando {{cantidadMostrada}} de {{totalProductos}} productos</span>

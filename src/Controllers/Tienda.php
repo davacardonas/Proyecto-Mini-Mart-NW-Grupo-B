@@ -16,6 +16,7 @@ class Tienda extends PublicController
     public function run() :void
     {
         $productos = Productos::getProductos($this->limite);
+        $productos = \Utilities\BusquedaProductos::filtrar($productos);
 
         // Aviso que dejó el carrito al agregar un producto
         $flash = isset($_SESSION["flashCarrito"]) ? $_SESSION["flashCarrito"] : "";

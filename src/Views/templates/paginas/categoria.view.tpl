@@ -1,4 +1,4 @@
-<section class="catalogo">
+<section class="catalogo" data-pagina-productos>
   {{if categoriaValida}}
     <div class="catalogo-header">
       <h2>{{categoriaNombre}}</h2>

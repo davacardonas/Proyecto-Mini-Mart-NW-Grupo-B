@@ -3,11 +3,18 @@
     <span class="product-badge">Oferta</span>
   {{endif enOferta}}
   <div class="product-card-img">
-        <img src="{{~BASE_DIR}}/{{productImgUrl}}" alt="{{productName}}" loading="lazy" onerror="this.onerror=null;this.src='{{~BASE_DIR}}/public/imgs/productos/sin-imagen.svg';" />
-  </div>
+  <a href="index.php?page=DetalleProducto&amp;productId={{productId}}">
+    <img src="{{~BASE_DIR}}/{{productImgUrl}}" alt="{{productName}}" loading="lazy"
+         onerror="this.onerror=null;this.src='{{~BASE_DIR}}/public/imgs/productos/sin-imagen.svg';" />
+  </a>
+</div>
   <div class="product-card-body">
     <span class="product-card-cat">{{categoriaNombre}}</span>
-    <h3 class="product-card-name">{{productName}}</h3>
+    <h3 class="product-card-name">
+  <a href="index.php?page=DetalleProducto&amp;productId={{productId}}">
+    {{productName}}
+  </a>
+</h3>
     <div class="product-card-price">
       <span class="price-final">L {{precioFinal}}</span>
       {{if enOferta}}

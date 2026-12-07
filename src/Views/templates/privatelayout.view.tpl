@@ -16,6 +16,65 @@
   {{foreach BeginScripts}}
     <script src="{{~BASE_DIR}}/{{this}}"></script>
   {{endfor BeginScripts}}
+  <style>
+  .buscador-productos {
+    display: none;
+    align-items: center;
+    flex: 1 1 260px;
+    min-width: 0;
+    max-width: 460px;
+    margin: 0 20px;
+    padding: 3px;
+    border: 1px solid #cbd2dd;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  body:has(main [data-pagina-productos]) .buscador-productos {
+    display: flex;
+  }
+
+  .buscador-productos:focus-within {
+    outline: 2px solid #142956;
+    outline-offset: 2px;
+  }
+
+  .buscador-productos input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    outline: none;
+  }
+
+  .buscador-productos button {
+    flex: 0 0 42px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #142956;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    body:has(main [data-pagina-productos]) .site-header .top-bar {
+      flex-wrap: wrap;
+    }
+
+    .buscador-productos {
+      order: 1;
+      flex-basis: 100%;
+      max-width: none;
+      margin: 8px 0 0;
+    }
+  }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +83,14 @@
         <span class="brand-icon"><i class="fas fa-store"></i></span>
         <span class="brand-text"><small>Mini Mart</small>D' La Finca San José</span>
       </a>
+      <form action="index.php" method="get" role="search" class="buscador-productos">
+        <input type="hidden" name="page" value="Tienda" />
+        <input type="search" name="q" placeholder="Buscar productos…"
+              aria-label="Buscar productos por nombre" />
+        <button type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
       <div class="header-actions">
         {{with login}}
         <span class="username-text">Hola, {{userName}}</span>
