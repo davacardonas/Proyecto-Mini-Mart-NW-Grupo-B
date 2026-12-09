@@ -1,0 +1,68 @@
+/* Página Ofertas — usa la base de inicio.css */
+.ofertas-banner {
+  background:
+    radial-gradient(700px 320px at 90% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    linear-gradient(135deg, #101a63, #1a2690);
+  color: #ffffff;
+  border-bottom: 4px solid #b30707;
+}
+
+.ofertas-banner-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.ofertas-banner-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+
+.ofertas-banner h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.12;
+  color: #ffffff;
+}
+.ofertas-banner h1 em { font-style: italic; color: #ffd0d0; }
+.ofertas-banner p { max-width: 32rem; font-size: 1.15rem; color: #dfe3fa; }
+
+.ofertas-contador {
+  display: inline-flex; align-items: baseline; gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.ofertas-contador strong { font-family: var(--serif); font-size: 1.6rem; }
+
+.ofertas-banner-img {
+  border-radius: 24px 24px 24px 90px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.55);
+}
+.ofertas-banner-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.catalogo-ofertas { padding-top: 3rem; background: var(--cream); min-height: 20rem; }
+.catalogo-ofertas .product-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.4rem; }
+
+.ofertas-vacio {
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  max-width: 34rem; margin: 1rem auto; padding: 3rem 1.5rem;
+  border: 1px solid var(--line); border-radius: 24px; background: #ffffff;
+  text-align: center;
+}
+.ofertas-vacio-icono {
+  display: grid; place-items: center; width: 4.5rem; height: 4.5rem;
+  border-radius: 50%; background: #fdecec; color: var(--red-deep); font-size: 1.8rem;
+}
+.ofertas-vacio h2 { font-family: var(--serif); font-size: 1.7rem; color: var(--navy-deep); }
+.ofertas-vacio p { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .ofertas-banner-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding-top: 2rem; padding-bottom: 2rem; }
+}
+@media (max-width: 600px) {
+  .catalogo-ofertas .product-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+}
