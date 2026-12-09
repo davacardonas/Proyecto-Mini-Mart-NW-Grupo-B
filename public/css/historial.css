@@ -1,0 +1,234 @@
+
+.historial {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+
+/* ---------- Tabla ---------- */
+.tabla-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+}
+
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.tabla-historial th,
+.tabla-historial td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--mm-border, #e5e7eb);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla-historial th {
+  background-color: #f9fafb;
+  color: #4b5563;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabla-historial tbody tr:hover {
+  background-color: #fdf6f4;
+}
+
+.tabla-historial tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-historial .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla-historial small {
+  color: #6b7280;
+}
+
+/* ---------- Etiqueta de estado ---------- */
+.estado {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.estado-pag { background-color: #dcfce7; color: #166534; }
+.estado-can { background-color: #f3f4f6; color: #4b5563; }
+.estado-err { background-color: #fee2e2; color: #991b1b; }
+.estado-pen { background-color: #fef9c3; color: #854d0e; }
+
+/* ---------- Botones / enlaces ---------- */
+.btn-detalle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--mm-primary, #e8401c);
+  border-radius: 4px;
+  color: var(--mm-primary, #e8401c);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-detalle:hover {
+  background-color: var(--mm-primary, #e8401c);
+  color: #ffffff;
+}
+
+/* ---------- Sin compras ---------- */
+.historial-vacio {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.historial-vacio i {
+  font-size: 2.5rem;
+  color: #d1d5db;
+}
+
+/* ---------- Detalle de un pedido ---------- */
+.detalle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.detalle-productos {
+  overflow-x: auto;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+}
+
+.detalle-producto img {
+  width: 44px;
+  height: 44px;
+  margin-right: 0.5rem;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.detalle-resumen {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.detalle-resumen h3 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1rem;
+  color: var(--mm-text-dark, #1f2937);
+}
+
+.detalle-resumen h3:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+.detalle-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+}
+
+.detalle-fila span:first-child {
+  color: #6b7280;
+}
+
+.detalle-fila span:last-child {
+  text-align: right;
+  word-break: break-all;
+}
+
+.detalle-total {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--mm-border, #e5e7eb);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.detalle-total span:first-child {
+  color: var(--mm-text-dark, #1f2937);
+}
+
+.codigo {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.detalle-nota {
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+
+.detalle-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Administrador: filtro y resumen ---------- */
+.filtro-estado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filtro-estado select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 4px;
+}
+
+.resumen-ventas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.resumen-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.resumen-caja span {
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.resumen-caja strong {
+  font-size: 1.3rem;
+  color: var(--mm-text-dark, #1f2937);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .detalle-layout {
+    grid-template-columns: 1fr;
+  }
+}

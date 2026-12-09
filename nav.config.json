@@ -16,6 +16,16 @@
       "id":"Menu_PaymentCheckout",
       "nav_url": "index.php?page=Checkout_Checkout",
       "nav_label": "Carretilla de Compra"
+    },
+    {
+      "id": "Menu_Historial",
+      "nav_url": "index.php?page=Transacciones_Historial",
+      "nav_label": "<i class=\"fas fa-receipt\"></i>&nbsp;Mis compras"
+    },
+    {
+      "id": "Menu_Transacciones_Todas",
+      "nav_url": "index.php?page=Transacciones_Todas",
+      "nav_label": "<i class=\"fas fa-chart-line\"></i>&nbsp;Todas las transacciones"
     }
   ]
 }

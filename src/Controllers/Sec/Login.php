@@ -80,6 +80,12 @@ class Login extends \Controllers\PublicController
         }
         $dataView = get_object_vars($this);
         \Views\Renderer::render("security/login", $dataView);
+
+        $redirto = \Utilities\Context::getContextByKey("redirto");
+        if (!preg_match('/^index\.php\?page=[A-Za-z0-9_.\-]+(&[A-Za-z0-9_\-]+=[A-Za-z0-9_\-%.]*)*$/', $redirto)) {
+            $redirto = "";
+        }
+        \Utilities\Context::setContext("redirto", $redirto);
     }
 }
 ?>
