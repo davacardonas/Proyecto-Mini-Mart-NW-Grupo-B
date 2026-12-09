@@ -2,7 +2,7 @@
 
 namespace Controllers\Checkout;
 
-use Controllers\PublicController;
+use Controllers\PrivateController;
 use Dao\Cart\Cart;
 
 /**
@@ -10,15 +10,10 @@ use Dao\Cart\Cart;
  * Muestra el pedido que el Carrito dejó guardado (estado PEN) y, al
  * confirmar, crea la orden en PayPal con los productos reales del pedido.
  */
-class Checkout extends PublicController
+class Checkout extends PrivateController
 {
     public function run(): void
     {
-        if (!\Utilities\Security::isLogged()) {
-            \Utilities\Site::redirectTo(
-                "index.php?page=Sec_Login&redirto=" . urlencode("index.php?page=Carrito")
-            );
-        }
         $usercod = \Utilities\Security::getUserId();
 
         // Pedido pendiente que dejó el Carrito

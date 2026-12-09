@@ -2,7 +2,7 @@
 
 namespace Controllers\Checkout;
 
-use Controllers\PublicController;
+use Controllers\PrivateController;
 use Dao\Cart\Cart;
 
 /**
@@ -11,7 +11,7 @@ use Dao\Cart\Cart;
  * el cobro, se marca el pedido como pagado, se descuenta el stock y se vacía
  * del carrito lo que se pagó.
  */
-class Accept extends PublicController
+class Accept extends PrivateController
 {
     public function run(): void
     {

@@ -2,7 +2,7 @@
 
 namespace Controllers\Checkout;
 
-use Controllers\PublicController;
+use Controllers\PrivateController;
 use Dao\Cart\Cart;
 
 /**
@@ -10,7 +10,7 @@ use Dao\Cart\Cart;
  * PayPal regresa aquí cuando el cliente cancela el pago.
  * El pedido pasa a cancelado, pero el carrito se conserva.
  */
-class Error extends PublicController
+class Error extends PrivateController
 {
     public function run(): void
     {

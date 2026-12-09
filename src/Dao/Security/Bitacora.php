@@ -19,6 +19,21 @@ class Bitacora extends Table
         return self::executeNonQuery($sqlstr, $params);
     }
 
+
+    public static function registrarIntentoFallido($useremail, $motivo, $usercod = null)
+    {
+        $sqlstr = "INSERT INTO bitacora (bitacorafch, bitprograma, bitdescripcion, bitobservacion, bitTipo, bitusuario)
+            VALUES (NOW(), :bitprograma, :bitdescripcion, :bitobservacion, :bitTipo, :bitusuario);";
+        $params = array(
+            "bitprograma" => "Controllers\\Sec\\Login",
+            "bitdescripcion" => "Intento fallido: " . $motivo,
+            "bitobservacion" => substr($useremail, 0, 120),
+            "bitTipo" => "FAL",
+            "bitusuario" => $usercod
+        );
+        return self::executeNonQuery($sqlstr, $params);
+    }
+
     public static function getIniciosSesion()
     {
         $sqlstr = "SELECT b.bitacoracod, b.bitacorafch, u.username, u.useremail

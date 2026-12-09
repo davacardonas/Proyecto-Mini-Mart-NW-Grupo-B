@@ -1,5 +1,8 @@
 <?php
 namespace Controllers\Sec;
+
+use Dao\Security\Bitacora;
+
 class Login extends \Controllers\PublicController
 {
     private $txtEmail = "";
@@ -9,11 +12,24 @@ class Login extends \Controllers\PublicController
     private $generalError = "";
     private $hasError = false;
 
+    private function _redirtoSeguro($redirto)
+    {
+        $patron = '/^(\/[A-Za-z0-9_\-]+)*\/?index\.php\?page=[A-Za-z0-9_.\-]+(&[A-Za-z0-9_\-]+=[A-Za-z0-9_\-%.]*)*$/';
+        return preg_match($patron, $redirto) ? $redirto : "";
+    }
+
     public function run() :void
     {
+        // Página a la que se regresa después del login (ya validada)
+        $redirto = $this->_redirtoSeguro(
+            strval(\Utilities\Context::getContextByKey("redirto"))
+        );
+        // Para la vista se envía codificada, así no se rompe el formulario
+        \Utilities\Context::setContext("redirto", $redirto !== "" ? rawurlencode($redirto) : "");
+
         if ($this->isPostBack()) {
-            $this->txtEmail = $_POST["txtEmail"];
-            $this->txtPswd = $_POST["txtPswd"];
+            $this->txtEmail = isset($_POST["txtEmail"]) ? trim($_POST["txtEmail"]) : "";
+            $this->txtPswd = isset($_POST["txtPswd"]) ? $_POST["txtPswd"] : "";
 
             if (!\Utilities\Validators::IsValidEmail($this->txtEmail)) {
                 $this->errorEmail = "¡Correo no tiene el formato adecuado!";
@@ -28,26 +44,19 @@ class Login extends \Controllers\PublicController
                     if ($dbUser["userest"] != \Dao\Security\Estados::ACTIVO) {
                         $this->generalError = "¡Credenciales son incorrectas!";
                         $this->hasError = true;
-                        error_log(
-                            sprintf(
-                                "ERROR: %d %s tiene cuenta con estado %s",
-                                $dbUser["usercod"],
-                                $dbUser["useremail"],
-                                $dbUser["userest"]
-                            )
+                        Bitacora::registrarIntentoFallido(
+                            $this->txtEmail,
+                            "Cuenta con estado " . $dbUser["userest"],
+                            $dbUser["usercod"]
                         );
-                    }
-                    if (!\Dao\Security\Security::verifyPassword($this->txtPswd, $dbUser["userpswd"])) {
+                    } elseif (!\Dao\Security\Security::verifyPassword($this->txtPswd, $dbUser["userpswd"])) {
                         $this->generalError = "¡Credenciales son incorrectas!";
                         $this->hasError = true;
-                        error_log(
-                            sprintf(
-                                "ERROR: %d %s contraseña incorrecta",
-                                $dbUser["usercod"],
-                                $dbUser["useremail"]
-                            )
+                        Bitacora::registrarIntentoFallido(
+                            $this->txtEmail,
+                            "Contraseña incorrecta",
+                            $dbUser["usercod"]
                         );
-                        // Aqui se debe establecer acciones segun la politica de la institucion.
                     }
                     if (! $this->hasError) {
                         \Utilities\Security::login(
@@ -55,37 +64,24 @@ class Login extends \Controllers\PublicController
                             $dbUser["username"],
                             $dbUser["useremail"]
                         );
-                        \Dao\Security\Bitacora::registrarInicioSesion(
+                        Bitacora::registrarInicioSesion(
                             $dbUser["usercod"],
                             $dbUser["useremail"]
                         );
-                        if (\Utilities\Context::getContextByKey("redirto") !== "") {
-                            \Utilities\Site::redirectTo(
-                                \Utilities\Context::getContextByKey("redirto")
-                            );
-                        } else {
-                            \Utilities\Site::redirectTo("index.php");
-                        }
+                        \Utilities\Site::redirectTo($redirto !== "" ? $redirto : "index.php");
                     }
                 } else {
-                    error_log(
-                        sprintf(
-                            "ERROR: %s trato de ingresar",
-                            $this->txtEmail
-                        )
-                    );
+                    // Mismo mensaje que con contraseña incorrecta: no se revela si el correo existe
                     $this->generalError = "¡Credenciales son incorrectas!";
+                    $this->hasError = true;
+                    Bitacora::registrarIntentoFallido($this->txtEmail, "Correo no registrado", null);
                 }
             }
         }
+        // La contraseña nunca se devuelve a la vista
+        $this->txtPswd = "";
         $dataView = get_object_vars($this);
         \Views\Renderer::render("security/login", $dataView);
-
-        $redirto = \Utilities\Context::getContextByKey("redirto");
-        if (!preg_match('/^index\.php\?page=[A-Za-z0-9_.\-]+(&[A-Za-z0-9_\-]+=[A-Za-z0-9_\-%.]*)*$/', $redirto)) {
-            $redirto = "";
-        }
-        \Utilities\Context::setContext("redirto", $redirto);
     }
 }
 ?>
