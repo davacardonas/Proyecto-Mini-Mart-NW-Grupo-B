@@ -103,4 +103,33 @@ class Productos extends Table
             WHERE categoriaSlug = :slug AND categoriaEst = 'ACT';";
         return self::obtenerUnRegistro($sqlstr, array("slug" => $slug));
     }
+
+    /**
+     * Productos que están en oferta vigente (el mayor descuento primero).
+     * @param int $limite Cantidad máxima de productos. 0 = todos.
+     */
+    public static function getOfertas(int $limite = 0)
+    {
+        $sqlstr = self::_sqlBase() . " AND o.ofertaPrecio IS NOT NULL
+            ORDER BY (p.productImgUrl IS NULL OR p.productImgUrl = ''), descuento DESC, p.productName";
+        $params = array();
+        if ($limite > 0) {
+            $sqlstr .= " LIMIT :limite";
+            $params["limite"] = $limite;
+        }
+        return self::obtenerRegistros($sqlstr, $params);
+    }
+
+    /**
+     * Productos destacados para el inicio: con foto y con existencias,
+     * en un orden distinto cada vez para que el inicio se vea renovado.
+     * @param int $limite Cantidad máxima de productos.
+     */
+    public static function getDestacados(int $limite = 8)
+    {
+        $sqlstr = self::_sqlBase() . " AND p.productStock > 0
+            AND p.productImgUrl IS NOT NULL AND p.productImgUrl <> ''
+            ORDER BY RAND() LIMIT :limite";
+        return self::obtenerRegistros($sqlstr, array("limite" => $limite));
+    }
 }

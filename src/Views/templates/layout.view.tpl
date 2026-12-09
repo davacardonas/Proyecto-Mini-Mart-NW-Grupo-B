@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{SITE_TITLE}}</title>
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="{{BASE_DIR}}/public/css/appstyle.css" />
   <link rel="stylesheet" href="{{BASE_DIR}}/public/css/navbar.css" />
@@ -41,8 +41,21 @@
   <main>
   {{{page_content}}}
   </main>
-  <footer>
-    <div>Todo los Derechos Reservados {{~CURRENT_YEAR}} &copy;</div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo"><i class="fas fa-store" aria-hidden="true"></i></span>
+        <span><strong>Mini Mart</strong>D' La Finca San José</span>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="index.php?page=Tienda">Tienda</a>
+        <a href="index.php?page=Ofertas">Ofertas</a>
+        <a href="index.php?page=Categoria&amp;cat=abarrotes">Abarrotes</a>
+        <a href="index.php?page=Categoria&amp;cat=licores">Licores</a>
+        <a href="index.php?page=AcercaDe">Acerca de Nosotros</a>
+      </nav>
+    </div>
+    <div class="footer-copy">Todos los derechos reservados {{~CURRENT_YEAR}} &copy; Mini Mart D' La Finca San José · Juticalpa, Olancho</div>
   </footer>
   {{foreach EndScripts}}
     <script src="{{~BASE_DIR}}/{{this}}"></script>

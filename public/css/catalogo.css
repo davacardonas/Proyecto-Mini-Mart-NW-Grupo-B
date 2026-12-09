@@ -231,3 +231,96 @@
   transform: scale(1.1);
   filter: brightness(0.92);
 }
+
+/* =========================================================
+   Refinamiento de tarjetas (más aire, texto legible, estilo
+   de supermercado premium). Aplica en Inicio, Tienda y más.
+   ========================================================= */
+.product-card {
+  border: 1px solid #ece8e0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(16, 26, 99, 0.05);
+}
+
+.product-card:hover {
+  box-shadow: 0 16px 30px -12px rgba(16, 26, 99, 0.28);
+  transform: translateY(-4px);
+}
+
+.product-card-img {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-bottom: 0;
+  background: #ffffff;
+}
+
+/* La foto llena el recuadro cuadrado sin estirarlo: todas las tarjetas quedan iguales */
+.product-card-img > a {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.product-card-img img {
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  object-fit: contain;
+}
+
+.product-badge {
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background-color: #b30707;
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.product-card-body {
+  gap: 0.4rem;
+  padding: 1rem 1.1rem 1.2rem;
+  border-top: 1px solid #f1eee8;
+  background: #fffdfa;
+  flex: 1;
+}
+
+.product-card-cat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1a2690;
+}
+
+.product-card-name {
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.product-card-name a { color: #1f2937; }
+.product-card-name a:hover { color: #1a2690; }
+
+.price-final { font-size: 1.3rem; color: #b30707; }
+.price-old { font-size: 0.95rem; }
+.price-discount { font-size: 0.85rem; font-weight: 700; color: #b30707; }
+
+.product-add button {
+  min-height: 2.9rem;
+  border-radius: 999px;
+  background-color: #1a2690;
+  font-size: 0.98rem;
+}
+
+.product-add button:hover { background-color: #101a63; filter: none; }
+
+.product-add button:focus-visible,
+.product-card a:focus-visible {
+  outline: 3px solid #1a2690;
+  outline-offset: 2px;
+}
