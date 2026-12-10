@@ -3,13 +3,13 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 02-12-2026 a las 07:13:40
+-- Tiempo de generación: 10-12-2026 a las 02:39:02
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
+
 USE `minimart_dlafinca`;
 SET NAMES utf8mb4;
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -30,7 +30,10 @@ SET time_zone = "+00:00";
 
 INSERT INTO `categorias` (`categoriaId`, `categoriaNombre`, `categoriaSlug`, `categoriaEst`) VALUES
 (1, 'Abarrotes', 'abarrotes', 'ACT'),
-(2, 'Licores', 'licores', 'ACT');
+(2, 'Licores', 'licores', 'ACT'),
+(3, 'Cerdo', 'cerdo', 'ACT');
+
+
 
 --
 -- Volcado de datos para la tabla `products`
@@ -87,7 +90,22 @@ INSERT INTO `products` (`productId`, `productSku`, `productBarcode`, `productNam
 (48, '80', '7421001654512', 'Frijoles Campofresco 210g', NULL, 1, 16.00, 28.00, 'public/imgs/productos/80.jpg', 63, 'ACT', '2026-11-30 19:38:29'),
 (49, '1049', '742100161341', 'Frijoles Campofresco 380g', NULL, 1, 27.50, 45.00, 'public/imgs/productos/1049.jpg', 41, 'ACT', '2026-11-30 19:38:29'),
 (50, '1963', '74210016345', 'Frijoles Campofresco 780g', NULL, 1, 51.67, 68.00, 'public/imgs/productos/1963.jpg', 52, 'ACT', '2026-11-30 19:38:29'),
-(51, '2097', '2603271343043', 'Frijoles libra', NULL, 1, 19.00, 27.00, 'public/imgs/productos/2097.jpg', 63, 'ACT', '2026-11-30 19:38:29');
+(51, '2097', '2603271343043', 'Frijoles libra', NULL, 1, 19.00, 27.00, 'public/imgs/productos/2097.jpg', 63, 'ACT', '2026-11-30 19:38:29'),
+(52, '779', '7798422620410', 'Jamon de Pavo', NULL, 3, 20.00, 30.00, 'public/imgs/productos/779.jpg', 12, 'ACT', '2026-12-09 19:08:52');
+
+
+--
+-- Volcado de datos para la tabla `ofertas`
+--
+
+INSERT INTO `ofertas` (`ofertaId`, `productId`, `ofertaPrecio`, `ofertaInicio`, `ofertaFin`, `ofertaEst`) VALUES
+(1, 35, 25.00, '2026-12-09 19:34:00', '2026-12-16 19:34:00', 'ACT'),
+(2, 34, 29.00, '2026-12-09 19:36:00', '2026-12-30 19:36:00', 'ACT'),
+(3, 39, 30.00, '2026-12-09 19:36:00', '2026-12-31 19:36:00', 'ACT'),
+(4, 1, 20.00, '2026-12-09 19:37:00', '2026-12-25 19:37:00', 'ACT');
+
+
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

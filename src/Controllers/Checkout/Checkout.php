@@ -75,7 +75,7 @@ class Checkout extends PrivateController
         }
 
         $base = $this->urlBase();
-        $PayPalOrder = new \Utilities\Paypal\PayPalOrder(
+        $PayPalOrder = new \Utilities\PayPal\PayPalOrder(
             (string) $orden["orderId"],
             $base . "/index.php?page=Checkout_Error",
             $base . "/index.php?page=Checkout_Accept"

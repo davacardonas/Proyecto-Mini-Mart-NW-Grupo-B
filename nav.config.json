@@ -18,6 +18,21 @@
       "nav_label": "Carretilla de Compra"
     },
     {
+      "id": "Menu_Mnt_Productos",
+      "nav_url": "index.php?page=Mnt_Productos",
+      "nav_label": "<i class=\"fas fa-boxes\"></i>&nbsp;Productos"
+    },
+    {
+      "id": "Menu_Mnt_Categorias",
+      "nav_url": "index.php?page=Mnt_Categorias",
+      "nav_label": "<i class=\"fas fa-tags\"></i>&nbsp;Categorías"
+    },
+    {
+      "id": "Menu_Mnt_Ofertas",
+      "nav_url": "index.php?page=Mnt_Ofertas",
+      "nav_label": "<i class=\"fas fa-percent\"></i>&nbsp;Ofertas"
+    },
+    {
       "id": "Menu_Historial",
       "nav_url": "index.php?page=Transacciones_Historial",
       "nav_label": "<i class=\"fas fa-receipt\"></i>&nbsp;Mis compras"

@@ -48,7 +48,7 @@ class Register extends PublicController
                         $this->errorEmail = "El correo ya está registrado";
                         $this->hasErrors = true;
                     } elseif (\Dao\Security\Security::newUsuario($this->txtEmail, $this->txtPswd, $this->txtNombre)) {
-                        \Utilities\Site::redirectToWithMsg("index.php?page=sec_login", "¡Usuario Registrado Satisfactoriamente!");
+                        \Utilities\Site::redirectToWithMsg("index.php?page=Sec_Login", "¡Usuario Registrado Satisfactoriamente!");
                     } else {
                         $this->generalError = "No se pudo registrar el usuario";
                         $this->hasErrors = true;

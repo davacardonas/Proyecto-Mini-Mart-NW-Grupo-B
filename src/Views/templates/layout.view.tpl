@@ -24,6 +24,14 @@
         <span class="brand-icon"><i class="fas fa-store"></i></span>
         <span class="brand-text"><small>Mini Mart</small>D' La Finca San José</span>
       </a>
+      <form action="index.php" method="get" role="search" class="buscador-productos">
+        <input type="hidden" name="page" value="Tienda" />
+        <input type="search" name="q" placeholder="Buscar productos…"
+          aria-label="Buscar productos por nombre" />
+        <button type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
       <div class="header-actions">
         <a class="action-icon cart-link" href="index.php?page=Carrito" title="Ver mi carrito"><i class="fas fa-shopping-cart"></i>{{if hayCartCount}}<span class="cart-badge">{{cartCount}}</span>{{endif hayCartCount}}</a>
         <div class="dropdown user-menu">

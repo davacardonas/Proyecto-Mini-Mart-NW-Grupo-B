@@ -1,0 +1,445 @@
+
+.admin {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mm-border, #e5e7eb);
+}
+
+.admin-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--mm-text-dark, #1f2937);
+}
+
+/* ---------- Mensajes ---------- */
+.admin-msg {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #16a34a;
+  border-radius: 4px;
+  background-color: #f0fdf4;
+  color: #166534;
+  font-size: 0.92rem;
+}
+
+.admin-msg-error {
+  border-left-color: #dc2626;
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.admin-msg-alerta {
+  border-left-color: #d97706;
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+/* ---------- Botones ---------- */
+.btn-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--mm-primary, #e8401c);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--mm-primary, #e8401c);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-admin:hover {
+  background-color: #fdf2ef;
+  box-shadow: none;
+}
+
+.btn-primario {
+  background-color: var(--mm-primary, #e8401c);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--mm-primary-dark, #c2310f);
+}
+
+.btn-claro {
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.btn-claro:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-peligro-solido {
+  border-color: #dc2626;
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-peligro-solido:hover {
+  background-color: #b91c1c;
+}
+
+.btn-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #374151;
+  text-decoration: none;
+}
+
+.btn-icono:hover {
+  border-color: var(--mm-primary, #e8401c);
+  color: var(--mm-primary, #e8401c);
+}
+
+.btn-peligro:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* ---------- Filtros ---------- */
+.admin-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-filtros input[type="text"] {
+  flex: 1 1 260px;
+}
+
+.admin-filtros input,
+.admin-filtros select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.admin-conteo {
+  margin: 0 0 0.75rem;
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+
+.admin-vacio {
+  padding: 2.5rem 1rem;
+  border: 1px dashed #d1d5db;
+  border-radius: 6px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* ---------- Tabla ---------- */
+.tabla-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+}
+
+.tabla-admin {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.tabla-admin th,
+.tabla-admin td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--mm-border, #e5e7eb);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla-admin th {
+  background-color: #f9fafb;
+  color: #4b5563;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabla-admin tbody tr:hover {
+  background-color: #fdf6f4;
+}
+
+.tabla-admin tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-admin .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla-admin .acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla-admin .acciones .btn-icono {
+  margin-left: 0.25rem;
+}
+
+.admin-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.codigo {
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.estado {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.estado-act { background-color: #dcfce7; color: #166534; }
+.estado-ina { background-color: #f3f4f6; color: #6b7280; }
+
+.etiqueta-agotado {
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  background-color: #fee2e2;
+  color: #991b1b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ---------- Paginación ---------- */
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+}
+
+.paginacion a {
+  min-width: 36px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #374151;
+  text-align: center;
+  text-decoration: none;
+}
+
+.paginacion a:hover {
+  border-color: var(--mm-primary, #e8401c);
+  color: var(--mm-primary, #e8401c);
+}
+
+.paginacion a.actual {
+  border-color: var(--mm-primary, #e8401c);
+  background-color: var(--mm-primary, #e8401c);
+  color: #ffffff;
+}
+
+/* ---------- Formulario ---------- */
+.form-admin {
+  padding: 1.25rem;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.form-imagen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-imagen img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0.5rem;
+  border: 1px solid var(--mm-border, #e5e7eb);
+  border-radius: 6px;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
+.form-imagen label {
+  color: #4b5563;
+  font-size: 0.82rem;
+}
+
+.form-imagen input[type="file"] {
+  max-width: 100%;
+  font-size: 0.82rem;
+}
+
+.form-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-fila-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-campo label {
+  color: #374151;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.form-campo input,
+.form-campo select,
+.form-campo textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.form-campo input:focus,
+.form-campo select:focus,
+.form-campo textarea:focus {
+  border-color: var(--mm-primary, #e8401c);
+  outline: none;
+}
+
+.form-campo input[readonly],
+.form-campo textarea[readonly],
+.form-campo select:disabled {
+  background-color: #f9fafb;
+  color: #374151;
+}
+
+.form-error {
+  min-height: 1em;
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mm-border, #e5e7eb);
+}
+
+.admin a.btn-admin,
+.admin a.btn-admin:visited {
+  color: var(--mm-primary, #e8401c);
+}
+
+.admin a.btn-primario,
+.admin a.btn-primario:visited,
+.admin a.btn-primario:hover {
+  color: #ffffff;
+}
+
+.admin a.btn-claro,
+.admin a.btn-claro:visited,
+.admin a.btn-icono,
+.admin a.btn-icono:visited,
+.admin .paginacion a,
+.admin .paginacion a:visited {
+  color: #374151;
+}
+
+.admin a.btn-icono:hover,
+.admin .paginacion a:hover {
+  color: var(--mm-primary, #e8401c);
+}
+
+.admin a.btn-peligro:hover {
+  color: #dc2626;
+}
+
+.admin .paginacion a.actual,
+.admin .paginacion a.actual:visited {
+  color: #ffffff;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .form-grid,
+  .form-fila,
+  .form-fila-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-imagen {
+    max-width: 220px;
+  }
+}
+
+
+
+
+/* ---------- Categorías y Ofertas ---------- */
+.form-angosto {
+  max-width: 720px;
+}
+
+.form-nota {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.estado-vig { background-color: #dcfce7; color: #166534; }
+.estado-pro { background-color: #dbeafe; color: #1e40af; }
+.estado-ven { background-color: #fef3c7; color: #92400e; }
