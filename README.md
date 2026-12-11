@@ -98,6 +98,8 @@ USD_RATE = 26.5
 
 `http://localhost/Proyecto-Mini-Mart-NW-Grupo-B/index.php`
 
+## Enlace al hosting de infinityfree
+`https://dlafinca-minimart.infinityfreeapp.com/?i=1`
 ---
 
 ## Usuarios de prueba
