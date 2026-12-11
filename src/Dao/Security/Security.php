@@ -81,7 +81,19 @@ class Security extends \Dao\Table
             now(), :userpswdest, :userpswdexp, :userest, :useractcod,
             now(), :usertipo);";
 
-        return self::executeNonQuery($sqlIns, $newUser);
+                $creado = self::executeNonQuery($sqlIns, $newUser);
+
+
+        if ($creado) {
+            $sqlRol = "INSERT IGNORE INTO `roles_usuarios`
+                (`usercod`, `rolescod`, `roleuserest`, `roleuserfch`, `roleuserexp`)
+                SELECT `usercod`, 'CLIENTE', 'ACT', NOW(), DATE_ADD(NOW(), INTERVAL 10 YEAR)
+                FROM `usuario` WHERE `useremail` = :useremail;";
+            self::executeNonQuery($sqlRol, array("useremail" => $email));
+        }
+
+        return $creado;
+    }
 
     }
 
