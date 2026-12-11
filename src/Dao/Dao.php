@@ -46,8 +46,9 @@ class Dao {
                   \PDO::ATTR_PERSISTENT => false //,
                   // \PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '". $_timezone ."'"
                 )
-                self::$_conn->exec("SET time_zone = '" . date("P") . "'");
+                
             );
+            self::$_conn->exec("SET time_zone = '" . date("P") . "'");
         }
         return self::$_conn;
     }
